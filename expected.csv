@@ -1,0 +1,5 @@
+parcel_id,change,field,before,after
+P-102,updated,assessed_value,240000,250000
+P-102,updated,zoning,R1,R2
+P-103,removed,,,
+P-104,added,,,
