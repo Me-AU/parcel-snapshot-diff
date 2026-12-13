@@ -1,5 +1,7 @@
 # Parcel snapshot comparison
 
+I designed a workflow to compare incoming parcel records against saved snapshots and prepare changes for delivery. I built this standalone tool to isolate the decision that determines what a recipient sees.
+
 Three parcels appear in each of two fictional exports. Counting rows would miss **one removal, one addition and two field changes**. This Python tool matches stable parcel IDs across snapshots and writes a deterministic CSV report.
 
 Compare [before.csv](before.csv) and [after.csv](after.csv) by ID. The report treats a changed field differently from a parcel entering or leaving the export.
