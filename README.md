@@ -1,21 +1,45 @@
 # Parcel snapshot comparison
 
-A standalone example of identifying material changes between two parcel exports. It compares fabricated records by parcel ID and writes additions, removals and changes to a deterministic CSV report. Each changed field is listed separately so a reviewer can see why a parcel was flagged.
+Three parcels appear in each of two fictional exports. Counting rows would miss **one removal, one addition and two field changes**. This Python tool matches stable parcel IDs across snapshots and writes a deterministic CSV report.
+
+Compare [before.csv](before.csv) and [after.csv](after.csv) by ID. The report treats a changed field differently from a parcel entering or leaving the export.
+
+- **P-101 · Unchanged.** Both files show 180,000 and R1. This parcel is absent from the report.
+- **P-102 · Updated.** The assessed value rises from 240,000 to 250,000. Zoning changes from R1 to R2. Each change gets its own row.
+- **P-103 · Removed.** Only the first file contains this parcel, valued at 325,000 with zoning C1.
+- **P-104 · Added.** Only the second file contains this parcel, valued at 290,000 with zoning R1.
 
 ## Run the example
 
-From this folder, run with Python 3.10 or later. The example uses only the standard library.
+Use Python 3.10 or later in this folder. The example uses only the standard library.
 
 ```sh
 python compare_snapshots.py before.csv after.csv
 ```
 
-The [expected report](expected.csv) shows one modified parcel, one removed parcel and one addition. Comparing a snapshot with itself produces a header and no changes. To save output, redirect stdout to a file.
+The [expected report](expected.csv) contains a separate row for each modified field. Membership changes leave the field and value columns empty.
+
+```csv
+parcel_id,change,field,before,after
+P-102,updated,assessed_value,240000,250000
+P-102,updated,zoning,R1,R2
+P-103,removed,,,
+P-104,added,,,
+```
+
+### Replay and verification
+
+```sh
+python compare_snapshots.py after.csv after.csv
+python -m unittest -v
+```
+
+When the latest snapshot becomes the baseline, comparing it with itself emits only the header. Running the original pair again emits the same four changes. The caller chooses the baseline.
 
 ## Comparison rules
 
-- Parcel IDs are unique within a snapshot.
-- The demo compares assessed value as a nonnegative integer and zoning as a text code. Record order and surrounding whitespace do not produce changes.
-- Duplicate IDs, missing fields and empty snapshots fail before comparison. Allowing an empty replacement snapshot would make it easy to mistake a failed export for a mass removal.
+- Parcel IDs must be unique within a snapshot. Record order and surrounding whitespace do not affect comparisons.
+- Assessed value is a nonnegative integer. Zoning is a text code.
+- Duplicate IDs, missing fields, invalid values and empty snapshots fail before comparison. Rejecting an empty file keeps an incomplete export from looking like a mass removal.
 
-The parcel IDs and values are fabricated. This example uses independent code and demonstrates the comparison step on exported CSV files.
+I built this self-contained example to illustrate one part of a [wider change-detection workflow](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/parcel-change.md). The command reads local files and prints a diff. Storage, notification delivery and retries are outside its scope.
