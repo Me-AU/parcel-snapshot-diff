@@ -1,8 +1,8 @@
 # Parcel snapshot comparison
 
-I built a Python comparison tool that tells a property analyst which parcels appeared, which disappeared and which fields changed. Both sample files contain three parcels. The report still catches **one removal, one addition and two field changes**.
+If a county file stops halfway through a download, a change report could report missing rows as property removals. In my [parcel monitoring workflow](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/parcel-change.md), I kept import checks separate from the decision to send the report.
 
-The tool comes from a [monitoring pipeline](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/parcel-change.md) I designed around validated snapshots, SQLite state and change reports. The standalone script compares two files by parcel ID. A [separate outage replay](https://me-au.github.io/engineering-case-studies/exports.html) shows why the system needs to validate a download before accepting it as the new baseline.
+This standalone Python tool handles the comparison step after validation. Both example files contain three parcels. Matching by ID still reveals **one removal, one addition and two field changes**. A [separate outage replay](https://me-au.github.io/engineering-case-studies/exports.html) shows why an incomplete download should never replace the last reliable snapshot.
 
 A row count alone would clear this export. Compare [before.csv](before.csv) and [after.csv](after.csv) by parcel ID and four changes appear on three parcels.
 
