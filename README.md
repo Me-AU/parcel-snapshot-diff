@@ -4,7 +4,7 @@ I built a Python comparison tool that tells a property analyst which parcels app
 
 The tool comes from a [monitoring pipeline](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/parcel-change.md) I designed around validated snapshots, SQLite state and change reports. The standalone script compares two files by parcel ID. A [separate outage replay](https://me-au.github.io/engineering-case-studies/exports.html) shows why the system needs to validate a download before accepting it as the new baseline.
 
-Compare [before.csv](before.csv) and [after.csv](after.csv) by ID. The report treats a changed field differently from a parcel entering or leaving the export.
+A row count alone would clear this export. Compare [before.csv](before.csv) and [after.csv](after.csv) by parcel ID and four changes appear on three parcels.
 
 - **P-101 · Unchanged.** Both files show 180,000 and R1. This parcel is absent from the report.
 - **P-102 · Updated.** The assessed value rises from 240,000 to 250,000. Zoning changes from R1 to R2. Each change gets its own row.
@@ -44,4 +44,4 @@ When the latest snapshot becomes the baseline, comparing it with itself emits on
 - Assessed value is a nonnegative integer. Zoning is a text code.
 - Duplicate IDs, missing fields, invalid values and empty snapshots fail before comparison. Rejecting an empty file keeps an incomplete export from looking like a mass removal.
 
-I built this self-contained example to illustrate one part of a [wider change-detection workflow](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/parcel-change.md). The command reads local files and prints a diff. Storage, notification delivery and retries are outside its scope.
+A partial download can still contain valid rows. In the [wider change-detection workflow](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/parcel-change.md), the caller needs to establish that the snapshot is complete before treating a missing ID as a removal. This command reads local files and prints a diff. Storage, notification delivery and retries are outside its scope.
