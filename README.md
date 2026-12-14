@@ -1,6 +1,8 @@
 # Parcel snapshot comparison
 
-I built a parcel monitoring pipeline that imported source files, tracked snapshots in SQLite and prepared change reports for delivery. In the [original workflow](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/parcel-change.md) I also tested invalid inputs and simulated delivery failures. This tool isolates the comparison step so you can inspect the result without a database or a live feed.
+A daily property feed can gain one parcel and lose another without changing its row count. A recipient needs to see exactly which records changed.
+
+I designed the [monitoring pipeline](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/parcel-change.md) around validated snapshots, SQLite state and a change export. This standalone comparison isolates the part that determines what goes into the report. [Replay a source outage](https://me-au.github.io/engineering-case-studies/exports.html) to see the related delivery problem.
 
 Three parcels appear in each of two fictional exports. Counting rows would miss **one removal, one addition and two field changes**. This Python tool matches stable parcel IDs across snapshots and writes a deterministic CSV report.
 
