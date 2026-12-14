@@ -1,10 +1,8 @@
 # Parcel snapshot comparison
 
-A daily property feed can gain one parcel and lose another without changing its row count. A recipient needs to see exactly which records changed.
+I built a Python comparison tool that tells a property analyst which parcels appeared, which disappeared and which fields changed. Both sample files contain three parcels. The report still catches **one removal, one addition and two field changes**.
 
-I designed the [monitoring pipeline](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/parcel-change.md) around validated snapshots, SQLite state and a change export. This standalone comparison isolates the part that determines what goes into the report. [Replay a source outage](https://me-au.github.io/engineering-case-studies/exports.html) to see the related delivery problem.
-
-Three parcels appear in each of two fictional exports. Counting rows would miss **one removal, one addition and two field changes**. This Python tool matches stable parcel IDs across snapshots and writes a deterministic CSV report.
+The tool comes from a [monitoring pipeline](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/parcel-change.md) I designed around validated snapshots, SQLite state and change reports. The standalone script compares two files by parcel ID. A [separate outage replay](https://me-au.github.io/engineering-case-studies/exports.html) shows why the system needs to validate a download before accepting it as the new baseline.
 
 Compare [before.csv](before.csv) and [after.csv](after.csv) by ID. The report treats a changed field differently from a parcel entering or leaving the export.
 
