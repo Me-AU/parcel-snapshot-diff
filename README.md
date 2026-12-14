@@ -1,6 +1,6 @@
 # Parcel snapshot comparison
 
-I designed a workflow to compare incoming parcel records against saved snapshots and prepare changes for delivery. I built this standalone tool to isolate the decision that determines what a recipient sees.
+I built a parcel monitoring pipeline that imported source files, tracked snapshots in SQLite and prepared change reports for delivery. In the [original workflow](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/parcel-change.md) I also tested invalid inputs and simulated delivery failures. This tool isolates the comparison step so you can inspect the result without a database or a live feed.
 
 Three parcels appear in each of two fictional exports. Counting rows would miss **one removal, one addition and two field changes**. This Python tool matches stable parcel IDs across snapshots and writes a deterministic CSV report.
 
