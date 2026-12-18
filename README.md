@@ -1,8 +1,10 @@
 # Parcel snapshot comparison
 
-If a county file stops halfway through a download, a change report could report missing rows as property removals. In my [parcel monitoring workflow](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/parcel-change.md), I kept import checks separate from the decision to send the report.
+A partial county download can make hundreds of properties appear to have vanished. In a [public records demonstration](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/parcel-change.md), I validated each snapshot before comparing it with the last complete one.
 
-This standalone Python tool handles the comparison step after validation. Both example files contain three parcels. Matching by ID still reveals **one removal, one addition and two field changes**. A [separate outage replay](https://me-au.github.io/engineering-case-studies/exports.html) shows why an incomplete download should never replace the last reliable snapshot.
+The first live sample returned **75 distinct parcel IDs**. Repeating the three-page collection produced **zero changes**. I tested delivery retries with a simulated recipient.
+
+This standalone Python example isolates the comparison step. Both fictional files contain three parcels. Matching by ID reveals **one removal, one addition and two field changes**. A [separate outage replay](https://me-au.github.io/engineering-case-studies/exports.html) shows why a failed download should leave the previous snapshot intact.
 
 A row count alone would clear this export. Compare [before.csv](before.csv) and [after.csv](after.csv) by parcel ID and four changes appear on three parcels.
 
