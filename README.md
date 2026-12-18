@@ -1,12 +1,12 @@
 # Parcel snapshot comparison
 
-Two county exports can have the same row count even after one parcel disappears and another takes its place. This Python example matches fictional records by parcel ID and reports changes field by field. Both files contain three parcels. The report shows **one removal, one addition and two field changes**.
+Two fictional county exports list three parcels each. Between them, one parcel vanished, another appeared and a third changed both valuation and zoning. A row count would miss all four changes. This Python example matches records by parcel ID and reports each change separately.
 
 A partial county download can make hundreds of properties appear to have vanished. In a [public records demonstration](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/parcel-change.md), I validated each snapshot before comparing it with the last complete one.
 
 The first live sample returned **75 distinct parcel IDs**. Repeating the three-page collection produced **zero changes**. I tested delivery retries with a simulated recipient. A [separate outage replay](https://me-au.github.io/engineering-case-studies/exports.html) shows why a failed download should leave the previous snapshot intact.
 
-**Read the fictional comparison.** Compare [before.csv](before.csv) and [after.csv](after.csv) by parcel ID and four changes appear on three parcels.
+**Trace the four changes.** Open [before.csv](before.csv) and [after.csv](after.csv) alongside the [expected report](expected.csv).
 
 - **P-101 · Unchanged.** Both files show 180,000 and R1. This parcel is absent from the report.
 - **P-102 · Updated.** The assessed value rises from 240,000 to 250,000. Zoning changes from R1 to R2. Each change gets its own row.
