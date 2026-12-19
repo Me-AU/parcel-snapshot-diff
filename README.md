@@ -1,14 +1,12 @@
-# Property data quality · Tracking parcel changes across county records
+# Parcel snapshot comparison
 
-<a name="parcel-snapshot-comparison"></a>
+Two fictional county exports list three parcels each. Between them, one parcel vanished, another appeared and a third changed both valuation and zoning. A row count would miss all four changes. This Python example matches records by parcel ID and reports each change separately.
 
-A county’s parcel count can stay constant even as properties enter and leave the file. I built a Python comparison tool that matches records by parcel ID and reports additions, removals and changes to valuations or zoning.
-
-The comparison depends on a complete download. In a [public records demonstration](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/parcel-change.md), I validated the incoming snapshot before comparing it with the last complete one. Otherwise a missing page could make a whole group of parcels look like removals.
+A partial county download can make hundreds of properties appear to have vanished. In a [public records demonstration](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/parcel-change.md), I validated each snapshot before comparing it with the last complete one.
 
 The first live sample returned **75 distinct parcel IDs**. Repeating the three-page collection produced **zero changes**. I tested delivery retries with a simulated recipient. A [separate outage replay](https://me-au.github.io/engineering-case-studies/exports.html) shows why a failed download should leave the previous snapshot intact.
 
-**Trace four changes in two fictional exports.** Both files contain three parcels. One disappeared, one appeared and a third changed both valuation and zoning. Open [before.csv](before.csv) and [after.csv](after.csv) alongside the [expected report](expected.csv).
+**Trace the four changes.** Open [before.csv](before.csv) and [after.csv](after.csv) alongside the [expected report](expected.csv).
 
 - **P-101 · Unchanged.** Both files show 180,000 and R1. This parcel is absent from the report.
 - **P-102 · Updated.** The assessed value rises from 240,000 to 250,000. Zoning changes from R1 to R2. Each change gets its own row.
